@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b45">
+<title>Grammar Quest: Detective Team</title>
+<style>
+:root{--navy:#171b45;--panel:#242b62;--teal:#35d0c2;--yellow:#ffd34e;--pink:#ff83b5;--white:#fffaf0;--muted:#c8cbe4;--green:#a8f0c6;--red:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#303878 0,#171b45 48%,#11142f 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:var(--teal);font-weight:800;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2rem,8vw,4rem);line-height:.98;margin:24px 0 8px;color:var(--yellow);text-shadow:3px 4px 0 #d85b48;letter-spacing:1px}
+.sub{font-size:1.1rem;font-weight:700}.intro{color:var(--muted);line-height:1.6}
+.card{background:rgba(36,43,98,.94);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+label{display:block;font-weight:750;margin:14px 0 7px}input{width:100%;padding:14px;border-radius:12px;border:2px solid #737dbb;background:#111638;color:white;font-size:1rem}
+button{border:0;border-radius:13px;padding:14px 18px;font-size:1rem;font-weight:850;cursor:pointer;background:var(--yellow);color:#242044;width:100%;margin-top:16px}
+button.secondary{background:#424c91;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#111638;border:1px solid #6973ae;border-radius:99px;padding:7px 11px;font-size:.82rem;color:var(--muted)}
+.progress{height:9px;background:#101333;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;background:var(--teal);width:0%;transition:width .3s}
+.case{font-size:.78rem;color:var(--teal);font-weight:900;letter-spacing:2px}.question{font-size:1.28rem;line-height:1.65;margin:18px 0}.part{display:inline-block;padding:2px 7px;border:1px solid #9ca6e2;border-radius:8px;background:#343d7c;margin:2px;cursor:pointer;color:white;font-weight:800}.part.selected{background:var(--yellow);color:#201d43;border-color:var(--yellow)}
+.hint{color:var(--muted);font-size:.92rem;line-height:1.5}.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}.good{background:#174b45;border:1px solid var(--green)}.bad{background:#572d49;border:1px solid var(--pink)}
+.hidden{display:none!important}.score{font-size:2.7rem;color:var(--yellow);font-weight:950}.small{font-size:.82rem;color:var(--muted)}.center{text-align:center}
+footer{color:#9da4d2;text-align:center;font-size:.78rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>AIU · EEC1133 GRAMMAR</span><span>DETECTIVE TEAM MODE</span></div>
+  <h1>GRAMMAR<br>QUEST</h1>
+  <div class="sub">The Error Hunt Challenge 🕵️</div>
+  <p class="intro">Ten grammar cases. One detective team. Work together, discuss the clues, and solve every sentence!</p>
+
+  <section id="start" class="card">
+    <div class="pills"><span class="pill">10 cases</span><span class="pill">10 points each</span><span class="pill">100 points total</span></div>
+    <h2>🗂️ Open a new case file</h2>
+    <p class="hint">Everyone in your team can open this game on their own phone. Agree on each answer together before each person submits it.</p>
+    <label for="team">Detective team name</label>
+    <input id="team" maxlength="35" placeholder="e.g. The Grammar Detectives">
+    <label for="player">Your name</label>
+    <input id="player" maxlength="35" placeholder="Enter your name">
+    <button id="begin">START INVESTIGATION →</button>
+    <p class="small">Team play tip: discuss first, then each teammate enters the team's agreed answer on their own phone.</p>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="case" id="caseNo">CASE FILE 01</div>
+    <div class="pills"><span class="pill" id="teamTag"></span><span class="pill" id="playerTag"></span><span class="pill" id="pointsTag">0 / 100 points</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <h2 id="topic">NOUNS</h2>
+    <p class="hint" id="brief">A grammar error has been found. Examine the evidence carefully.</p>
+    <div class="question" id="sentence"></div>
+    <p class="hint"><b>Detective task:</b> Tap the incorrect part (A, B, C or D), then type the correction. Discuss with your team before submitting.</p>
+    <div id="choices" class="pills"></div>
+    <label for="correction">Your correction</label>
+    <input id="correction" autocomplete="off" placeholder="Type the corrected word or phrase">
+    <button id="submit">SUBMIT TEAM ANSWER</button>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <button id="next" class="secondary hidden">NEXT CASE →</button>
+  </section>
+
+  <section id="finish" class="card hidden center">
+    <div class="case">INVESTIGATION COMPLETE</div>
+    <h2>🏆 CASES CLOSED!</h2>
+    <div class="score" id="finalScore">0 / 100</div>
+    <h2 id="rank">Rookie Detectives</h2>
+    <p id="summary" class="intro"></p>
+    <p class="hint">Great teamwork! Take a screenshot of your team's result as evidence if your lecturer allows it.</p>
+    <button onclick="location.reload()">PLAY AGAIN</button>
+  </section>
+  <footer>Grammar Quest · Original practice activity based on grammar topics from Weeks 1–5</footer>
+</div>
+<script>
+const cases = [
+ {topic:"NOUNS · IRREGULAR PLURALS",brief:"A student wrote about children playing near campus.",parts:["There are three","childs","playing","near the library."],wrong:"B",fix:["children"],why:"The plural form of “child” is “children”, not “childs."},
+ {topic:"PRONOUNS · OBJECT PRONOUNS",brief:"Check the pronoun used after the preposition “to”.",parts:["The lecturer gave","the certificates","to we","after the ceremony."],wrong:"C",fix:["us"],why:"Use the object pronoun “us” after the preposition “to”."},
+ {topic:"PRONOUNS · POSSESSIVE PRONOUNS",brief:"A notebook is being identified by its owner.",parts:["This notebook","is her","while the blue one","belongs to me."],wrong:"B",fix:["is hers","hers"],why:"Use the possessive pronoun “hers” to show that the notebook belongs to her."},
+ {topic:"VERBS · MODAL AUXILIARIES",brief:"A class rule contains one unnecessary word.",parts:["All students","must to complete","the activity","before leaving."],wrong:"B",fix:["must complete","complete"],why:"A modal auxiliary such as “must” is followed by the base form of the verb, without “to”."},
+ {topic:"VERB TENSES · SIMPLE PAST",brief:"The time clue tells you when the action happened.",parts:["Yesterday, our group","visit","the university library","for our assignment."],wrong:"B",fix:["visited"],why:"“Yesterday” refers to the past, so use the past-tense verb “visited”."},
+ {topic:"VERB TENSES · PRESENT PERFECT OR PAST",brief:"Look for the specific finished time in the sentence.",parts:["I have submitted","my assignment","yesterday","before the deadline."],wrong:"A",fix:["submitted"],why:"With a specific finished time such as “yesterday”, use the simple past: “I submitted”."},
+ {topic:"VERBS · VERB PATTERNS",brief:"The verb “explain” needs the correct sentence pattern.",parts:["The lecturer","explained me","the instructions","before class."],wrong:"B",fix:["explained the instructions to me","explained to me"],why:"Use “explain something to someone”: “explained the instructions to me”."},
+ {topic:"PREPOSITIONS · TIME",brief:"A day of the week is mentioned.",parts:["Our English class","begins at Monday","morning","every week."],wrong:"B",fix:["begins on Monday","on Monday"],why:"Use “on” with days of the week: “on Monday”."},
+ {topic:"CONJUNCTIONS",brief:"Two linking words are being used where only one is needed.",parts:["Although the task","was difficult, but","the team completed it","before lunch."],wrong:"B",fix:["was difficult, the team","was difficult, the team completed it","remove but"],why:"Do not use “although” and “but” together in this sentence. Remove “but”."},
+ {topic:"NOUNS · UNCOUNTABLE NOUNS",brief:"The lecturer shared some information with the class.",parts:["The lecturer shared","many informations","about the final exam","with the students."],wrong:"B",fix:["much information","a lot of information"],why:"“Information” is uncountable. Do not add “s”; use “much information” or “a lot of information”."}
+];
+let index=0,score=0,selected="",team="",player="",answered=false;
+const $=id=>document.getElementById(id);
+function start(){team=$("team").value.trim()||"Detective Team";player=$("player").value.trim()||"Detective";$("start").classList.add("hidden");$("game").classList.remove("hidden");$("teamTag").textContent="TEAM: "+team;$("playerTag").textContent="DETECTIVE: "+player;render();}
+function render(){
+ const q=cases[index];answered=false;selected="";$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("submit").classList.remove("hidden");$("correction").disabled=false;$("correction").value="";$("caseNo").textContent="CASE FILE "+String(index+1).padStart(2,"0")+" / 10";$("topic").textContent=q.topic;$("brief").textContent=q.brief;$("pointsTag").textContent=score+" / 100 points";$("bar").style.width=(index/10*100)+"%";
+ $("sentence").innerHTML=q.parts.map((p,i)=>`<button type="button" class="part" data-letter="${"ABCD"[i]}">(${ "ABCD"[i] }) ${p}</button>`).join(" ");
+ document.querySelectorAll(".part").forEach(b=>b.addEventListener("click",()=>{if(answered)return;selected=b.dataset.letter;document.querySelectorAll(".part").forEach(x=>x.classList.toggle("selected",x===b));}));
+}
+function submit(){
+ if(answered)return;if(!selected){alert("Choose the incorrect part first.");return;}let answer=$("correction").value.trim().toLowerCase().replace(/[.!?]+$/,"");if(!answer){alert("Type the correction first.");return;}
+ const q=cases[index],correctPart=selected===q.wrong,correctFix=q.fix.some(x=>x.toLowerCase()===answer);
+ answered=true;if(correctPart&&correctFix)score+=10;
+ $("feedback").className="feedback "+(correctPart&&correctFix?"good":"bad");
+ $("feedback").innerHTML=(correctPart&&correctFix?"<b>CASE SOLVED! +10 POINTS 🎉</b>":"<b>CASE NEEDS REVIEW</b>")+
+ `<br><br><b>Correct part:</b> ${q.wrong}<br><b>Correction:</b> ${q.fix[0]}<br><b>Why?</b> ${q.why}`;
+ $("pointsTag").textContent=score+" / 100 points";$("submit").classList.add("hidden");$("next").classList.remove("hidden");$("correction").disabled=true;document.querySelectorAll(".part").forEach(b=>b.disabled=true);
+}
+function next(){index++;if(index>=cases.length){$("game").classList.add("hidden");$("finish").classList.remove("hidden");$("bar").style.width="100%";$("finalScore").textContent=score+" / 100";let rank=score===100?"MASTER DETECTIVES 🏆":score>=70?"ELITE DETECTIVES 🔎":score>=40?"RISING DETECTIVES 🕵️":"ROOKIE DETECTIVES";$("rank").textContent=rank;$("summary").textContent=`${team}, you completed all 10 cases. ${player}, your device recorded ${score} points. Keep practising and keep working as a team!`;}else render();}
+$("begin").addEventListener("click",start);$("submit").addEventListener("click",submit);$("next").addEventListener("click",next);
+</script>
+</body>
+</html>
